@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <!-- Produced by Jack Orville Rose Jr -->
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <title>Pew!-Pew! Remastered</title>
 <meta name="claude:search" content="Pew!-Pew! Remastered is a realistic 3D robot game for one to four players. Pick one of 106 battle robots and fight in 115 arenas with a tournament, survival, king of the hill, target practice, daily duel and custom matches, or race: the robots drop their wheels and become the karts on ten realistic courses with items, drifting, cups, time trials, three difficulty levels and two-player split screen. Output. Works with keyboard and mouse, controllers and touch.">
 <meta name="author" content="Jack Orville Rose Jr">
@@ -29,6 +29,43 @@ canvas{display:block;position:fixed;left:0;top:0;touch-action:none;outline:none}
 #err small{font-size:16px;color:#b9c1cc;max-width:560px}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./vendor/three.module.min.js">
+<link rel="modulepreload" href="./gfx/core.js">
+<link rel="modulepreload" href="./gfx/materials.js">
+<link rel="modulepreload" href="./gfx/photo.js">
+<link rel="modulepreload" href="./gfx/sky.js">
+<link rel="modulepreload" href="./gfx/robots.js">
+<link rel="modulepreload" href="./gfx/arena3d.js">
+<link rel="modulepreload" href="./gfx/fx3d.js">
+<link rel="modulepreload" href="./gfx/props.js">
+<link rel="modulepreload" href="./gfx/env.js">
+<link rel="modulepreload" href="./gfx/places.js">
+<link rel="modulepreload" href="./race/ui.js">
+<link rel="modulepreload" href="./gfx/kit.js">
+<link rel="modulepreload" href="./gfx/cover.js">
+<link rel="modulepreload" href="./race/track.js">
+<link rel="modulepreload" href="./race/courses.js">
+<link rel="modulepreload" href="./race/sim.js">
+<link rel="modulepreload" href="./race/view.js">
+<link rel="modulepreload" href="./vendor/three.core.min.js">
+<link rel="modulepreload" href="./race/build.js">
+<link rel="modulepreload" href="./race/decor.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/text.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/display.woff2" crossorigin>
+<link rel="preload" as="image" href="./assets/autoshop.png" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/surf/greywood_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/surf/greywood_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/surf/steel2_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/surf/steel2_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/surf/rust_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/surf/rust_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/surf/conc_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/surf/conc_n.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/surf/bare_c.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./assets/surf/bare_n.webp" fetchpriority="low">
+<style>#load{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<!-- /speed -->
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>

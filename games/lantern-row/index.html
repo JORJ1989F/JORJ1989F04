@@ -1,7 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="preload" as="font" type="font/woff2" href="./fonts/grenze-gotisch-latin-800-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/grenze-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/league-gothic-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="../shared/surf/detail.jpg" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./people/wren.json">
+<link rel="prefetch" href="./people/tug.json">
+<link rel="prefetch" href="./people/wright.json">
+<link rel="preload" as="image" href="./people/wren-skin.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./people/wren-skin-n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./people/tug-skin.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./people/tug-skin-n.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./people/wright-skin.jpg" fetchpriority="low">
+<link rel="preload" as="image" href="./people/wright-skin-n.jpg" fetchpriority="low">
+<style>#load{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 
 <title>Lantern Row</title>
 <meta name="author" content="Produced by Jack Orville Rose Jr">
@@ -288,7 +305,7 @@ const NZ=(()=>{const N=512,a=new Float32Array(N*N),r=rng(7);let amp=.5,tot=0;
     for(let y=0;y<N;y++){const v=y*s,j=v|0,fy=v-j,wy=fy*fy*(3-2*fy),j1=(j+1)%f;for(let x=0;x<N;x++){const u=x*s,i=u|0,fx=u-i,wx=fx*fx*(3-2*fx),i1=(i+1)%f;
       a[y*N+x]+=amp*((g[j*f+i]*(1-wx)+g[j*f+i1]*wx)*(1-wy)+(g[j1*f+i]*(1-wx)+g[j1*f+i1]*wx)*wy)}}tot+=amp;amp*=.55}
   for(let i=0;i<N*N;i++)a[i]/=tot;return a})();
-const nz=(u,v)=>{const x=((u%1+1)%1)*512,y=((v%1+1)%1)*512,i=x|0,j=y|0,fx=x-i,fy=y-j,i1=(i+1)&511,j1=(j+1)&511,a=(j&511)*512,b=j1*512;
+const nz=(u,v)=>{const x=(u-floor(u))*512,y=(v-floor(v))*512,i=x|0,j=y|0,fx=x-i,fy=y-j,i1=(i+1)&511,j1=(j+1)&511,a=(j&511)*512,b=j1*512;
   return(NZ[a+(i&511)]*(1-fx)+NZ[a+i1]*fx)*(1-fy)+(NZ[b+(i&511)]*(1-fx)+NZ[b+i1]*fx)*fy};
 function bake(S,k,f){
   const col=new Uint8Array(S*S*4),orm=new Uint8Array(S*S*4),nor=new Uint8Array(S*S*4),H=new Float32Array(S*S),o={h:0,r:1,g:1,b:1,ro:.8,me:0};

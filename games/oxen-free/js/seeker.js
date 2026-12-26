@@ -2,7 +2,7 @@
 const V3=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 /* ---------- distance-field sculpting (naive surface nets) ---------- */
 function surfaceNet(f,mn,mx,s){const nx=Math.ceil((mx[0]-mn[0])/s)+1,ny=Math.ceil((mx[1]-mn[1])/s)+1,nz=Math.ceil((mx[2]-mn[2])/s)+1,D=new Float32Array(nx*ny*nz),id=(x,y,z)=>(z*ny+y)*nx+x;
-  for(let z=0;z<nz;z++)for(let y=0;y<ny;y++)for(let x=0;x<nx;x++)D[id(x,y,z)]=f(mn[0]+x*s,mn[1]+y*s,mn[2]+z*s);
+  for(let c=0;c<nz;c+=4)for(let b=0;b<ny;b+=4)for(let a=0;a<nx;a+=4){const d=f(mn[0]+(a+1.5)*s,mn[1]+(b+1.5)*s,mn[2]+(c+1.5)*s),far=Math.abs(d)>s*7.5;for(let z=c;z<Math.min(c+4,nz);z++)for(let y=b;y<Math.min(b+4,ny);y++)for(let x=a;x<Math.min(a+4,nx);x++)D[id(x,y,z)]=far?d:f(mn[0]+x*s,mn[1]+y*s,mn[2]+z*s)}
   const vi=new Int32Array(nx*ny*nz).fill(-1),P=[],I=[],E=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
   for(let z=0;z<nz-1;z++)for(let y=0;y<ny-1;y++)for(let x=0;x<nx-1;x++){const c=[];let m=0;for(let k=0;k<8;k++){c[k]=D[id(x+(k&1),y+(k>>1&1),z+(k>>2))];if(c[k]<0)m|=1<<k}if(!m||m===255)continue;
     let a=0,b=0,d=0,n=0;for(const[i,j]of E){const p=c[i]<0,q=c[j]<0;if(p===q)continue;const t=c[i]/(c[i]-c[j]);a+=lerp(i&1,j&1,t);b+=lerp(i>>1&1,j>>1&1,t);d+=lerp(i>>2,j>>2,t);n++}
