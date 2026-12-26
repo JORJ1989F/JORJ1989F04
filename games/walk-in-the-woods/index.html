@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<!-- Produced by Jack Orville Rose Jr --><link rel="stylesheet" href="fonts/fonts.css"><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- Produced by Jack Orville Rose Jr --><link rel="stylesheet" href="fonts/fonts.css"><meta charset="utf-8"><script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <link rel="modulepreload" href="./living.js">
 <link rel="preload" as="font" type="font/woff2" href="./fonts/bricolage-grotesque-latin-400-normal.woff2" crossorigin>
@@ -12167,7 +12167,7 @@ async function livingSync() {
   if (S.living && !LIVE.v && !LIVE.busy && !LIVE.fail) { LIVE.busy = true; try { const m = await import('./living.js'); LIVE.v = await m.create(); } catch (e) { LIVE.fail = true; say('Living light needs 3D graphics, which this browser has turned off. Here are the painted looks instead.'); if (typeof console !== 'undefined') console.warn(e); } LIVE.busy = false; dirty = true; }
   if (LIVE.v) LIVE.v.show(LIVE.on); if (G3.v) G3.v.show(G3.on && !LIVE.on); document.body.classList.toggle('living', LIVE.on);
 }
-function livingView(C, prims) { const k = QMUL * Math.max(0.6, DYN), cw = Math.min(innerWidth, innerHeight * W / H) * Math.min(devicePixelRatio || 1, 2), w = Math.max(480, Math.min(2560, cw)) * k; let n = 0; for (const c of CELLS.values()) n += c.objs.length;
+function livingView(C, prims) { const k = QMUL * Math.max(0.6, DYN), cw = Math.min(innerWidth, innerHeight * W / H) * Math.min(devicePixelRatio || 1, 2), w = Math.max(480, Math.min(3840, cw)) * k; let n = 0; for (const c of CELLS.values()) n += c.objs.length;
   return LIVE.v.draw({ C, prims, W, H, F, HZ, w, h: w * H / W, t: T, map: MAP, look: S.look, roles: ROLES, colorOf: roleCol3, cells: CELLS, cellKey: lastCellKey + n, animals: ANIMALS, view: VIEW, house: HS, FT, wallSet, yard: YARD && (MAP === 'room' || MAP === 'empty') ? YARD.objs : [], indoor: MAP === 'room' || MAP === 'empty', groundRole: OMAPS[MAP] ? OMAPS[MAP].groundRole : MAP === 'city' ? 'walk' : 'ground', fps: started && !paused && T > 4 ? fpsS : 0 }); }
 function renderLiving(C, prims) {
   let c4; try { c4 = livingView(C, prims); } catch (e) { noteErr(e, 'living light'); if (typeof console !== 'undefined') console.warn(e); LIVE.fail = true; livingSync(); return false; }

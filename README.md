@@ -12,7 +12,7 @@ This repo holds 24 games and apps, about 851 MB in all.
 | --- | --- | --- |
 | A Walk in the Woods | `games/walk-in-the-woods/` |  |
 | Bronze Hill Clans | `games/bronze-hill-clans/` |  |
-| Desert Drift 4K | `games/desert-drift-4k/` |  |
+| Desert Drift Remastered | `games/desert-drift-4k/` |  |
 | EmulatorJS | `games/emulatorjs/` | `game-data` branch |
 | Fretboard | `games/fretboard/` |  |
 | Gorge Nurse | `games/gorge-nurse/` |  |
@@ -24,7 +24,7 @@ This repo holds 24 games and apps, about 851 MB in all.
 | OffCourseRally | `games/off-course-rally/` |  |
 | Olly Olly Oxen Free | `games/oxen-free/` |  |
 | Pew!-Pew! | `games/pew-pew/` |  |
-| Pew!-Pew! 4K | `games/pew-pew-4k/` |  |
+| Pew!-Pew! Remastered | `games/pew-pew-4k/` |  |
 | Plush Valley | `games/plush-valley/` |  |
 | Recipe Book | `games/recipe-book/` |  |
 | Site Ready | `games/site-ready/` |  |
