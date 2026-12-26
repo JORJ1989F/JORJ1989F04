@@ -4,20 +4,20 @@
 import * as THREE from 'three';
 
 const NOISE = /* glsl */`
-precision highp float; precision highp int;
+precision highp float; precision highp int; uniform int spZ; /* spZ is always 0: it only keeps the shader compiler from writing the loops out in full */
 uint hu(uvec2 q){ q *= uvec2(1597334673U, 3812015801U); uint n = (q.x ^ q.y) * 1597334673U; n ^= n >> 15; n *= 2246822519U; return n ^ (n >> 13); }
 float H(ivec2 p, int s){ return float(hu(uvec2(p + ivec2(s * 37 + 9000, s * 91 + 9000)))) / 4294967295.0; }
 ivec2 wrapi(ivec2 a, ivec2 f){ return ((a % f) + f) % f; }
 float vn2(vec2 u, ivec2 f, int s){ vec2 p = u * vec2(f); ivec2 i = ivec2(floor(p)); vec2 w = fract(p); w = w*w*w*(w*(w*6.0-15.0)+10.0);
   return mix(mix(H(wrapi(i,f),s), H(wrapi(i+ivec2(1,0),f),s), w.x), mix(H(wrapi(i+ivec2(0,1),f),s), H(wrapi(i+ivec2(1,1),f),s), w.x), w.y); }
 float vn(vec2 u, int f, int s){ return vn2(u, ivec2(f), s); }
-float fbm(vec2 u, int f, int o, int s){ float a = 0.5, r = 0.0, t = 0.0; for (int i = 0; i < 9; i++) { if (i >= o) break; r += a * vn(u, f, s + i); t += a; a *= 0.5; f *= 2; } return r / t; }
+float fbm(vec2 u, int f, int o, int s){ float a = 0.5, r = 0.0, t = 0.0; for (int i = 0; i < o + spZ; i++) { r += a * vn(u, f, s + i); t += a; a *= 0.5; f *= 2; } return r / t; }
 vec3 wor(vec2 u, int f, int s){ vec2 p = u * float(f); ivec2 i = ivec2(floor(p)); vec2 w = fract(p); float a = 9.0, b = 9.0, id = 0.0;
-  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { ivec2 c = wrapi(i + ivec2(x,y), ivec2(f)); vec2 o = vec2(x,y) + vec2(H(c,s), H(c,s+1)) * 0.86 + 0.07 - w; float d = dot(o,o); if (d < a) { b = a; a = d; id = H(c,s+2); } else if (d < b) b = d; }
+  for (int y = -1; y <= 1 + spZ; y++) for (int x = -1; x <= 1 + spZ; x++) { ivec2 c = wrapi(i + ivec2(x,y), ivec2(f)); vec2 o = vec2(x,y) + vec2(H(c,s), H(c,s+1)) * 0.86 + 0.07 - w; float d = dot(o,o); if (d < a) { b = a; a = d; id = H(c,s+2); } else if (d < b) b = d; }
   return vec3(sqrt(a), sqrt(b), id); }
 vec2 rotI(vec2 u, int k){ return k == 0 ? u : k == 1 ? vec2(u.x + 2.0*u.y, -2.0*u.x + u.y) : k == 2 ? vec2(3.0*u.x + u.y, -u.x + 3.0*u.y) : k == 3 ? vec2(u.y, -u.x) : k == 4 ? vec2(u.x - u.y, u.x + u.y) : vec2(2.0*u.x - 3.0*u.y, 3.0*u.x + 2.0*u.y); }
 /* fine straight scratches in several directions; still tiles */
-float scratch(vec2 u, int s, int f, float th){ float r = 0.0; for (int k = 0; k < 6; k++) { vec2 q = rotI(u, k); q += 0.02 * vec2(vn(u, 3, s + 40 + k), vn(u, 3, s + 50 + k)); float l = vn2(q, ivec2(3 + k % 3, f - k * 13), s + k * 7); float seg = smoothstep(0.55, 0.75, vn2(q, ivec2(7, 31), s + 70 + k)); r = max(r, smoothstep(th, 1.0, l) * seg); } return r; }
+float scratch(vec2 u, int s, int f, float th){ float r = 0.0; for (int k = 0; k < 6 + spZ; k++) { vec2 q = rotI(u, k); q += 0.02 * vec2(vn(u, 3, s + 40 + k), vn(u, 3, s + 50 + k)); float l = vn2(q, ivec2(3 + k % 3, f - k * 13), s + k * 7); float seg = smoothstep(0.55, 0.75, vn2(q, ivec2(7, 31), s + 70 + k)); r = max(r, smoothstep(th, 1.0, l) * seg); } return r; }
 float sat(float x){ return clamp(x, 0.0, 1.0); }
 `;
 
@@ -55,7 +55,8 @@ const VS = /* glsl */`out vec2 vUv; void main(){ vUv = position.xy * 0.5 + 0.5; 
 const FS = body => NOISE + /* glsl */`
 in vec2 vUv; layout(location=0) out vec4 oA; layout(location=1) out vec4 oN; uniform float uTexel, uBump;
 void surf(vec2 uv, out float h, out vec3 alb, out float ro, out float me){ ${body} }
-void main(){ float h, hx, hy, ro, me, t1, t2; vec3 a, b; surf(vUv, h, a, ro, me); surf(vUv + vec2(uTexel, 0.0), hx, b, t1, t2); surf(vUv + vec2(0.0, uTexel), hy, b, t1, t2);
+void main(){ float h = 0.0, hx = 0.0, hy = 0.0, ro = 0.0, me = 0.0; vec3 a = vec3(0.0);
+  for (int k = 0; k < 3 + spZ; k++) { float q, t1, t2; vec3 b; surf(vUv + (k == 1 ? vec2(uTexel, 0.0) : k == 2 ? vec2(0.0, uTexel) : vec2(0.0)), q, b, t1, t2); if (k == 0) { h = q; a = b; ro = t1; me = t2; } else if (k == 1) hx = q; else hy = q; }
   vec2 n = clamp(vec2(h - hx, h - hy) * uBump, -1.0, 1.0); oA = vec4(sqrt(clamp(a, 0.0, 1.0)), clamp(h, 0.0, 1.0)); oN = vec4(n * 0.5 + 0.5, clamp(ro, 0.03, 1.0), clamp(me, 0.0, 1.0)); }`;
 
 /* physical size of one repeat in metres, and relief depth in metres */
@@ -63,16 +64,20 @@ const META = { concrete: [3.2, 0.012], steel: [1.7, 0.006], tread: [1.5, 0.014],
 
 export const SETS = {};
 let quad, cam, scn, job;
+const painters = {};
+function painter(name) { return painters[name] ||= new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VS, fragmentShader: FS(SURF[name]), uniforms: { uTexel: { value: 0 }, uBump: { value: 0 } }, depthTest: false, depthWrite: false }); }
+/* starts the shaders of several surfaces together, so the graphics driver builds them side by side */
+export function startSurfaces(renderer, names) { const s = new THREE.Scene(), g = new THREE.PlaneGeometry(2, 2), t = new THREE.WebGLRenderTarget(4, 4, { count: 2, depthBuffer: false }), prev = renderer.getRenderTarget(); for (const n of names) { const m = new THREE.Mesh(g, painter(n)); m.frustumCulled = false; s.add(m); } renderer.setRenderTarget(t); renderer.compile(s, new THREE.Camera()); renderer.setRenderTarget(prev); t.dispose(); }
 function begin(renderer, name, size) {
   if (!quad) { quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; scn = new THREE.Scene(); scn.add(quad); cam = new THREE.Camera(); }
   const [scale, depth] = META[name], rt = new THREE.WebGLRenderTarget(size, size, { count: 2, depthBuffer: false, type: THREE.UnsignedByteType, format: THREE.RGBAFormat, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: Math.min(16, renderer.capabilities.getMaxAnisotropy()) });
-  const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VS, fragmentShader: FS(SURF[name]), uniforms: { uTexel: { value: 1 / size }, uBump: { value: depth / (scale / size) } }, depthTest: false, depthWrite: false }); return { name, size, scale, rt, m, y: 0 };
+  const m = painter(name); m.uniforms.uTexel.value = 1 / size; m.uniforms.uBump.value = depth / (scale / size); return { name, size, scale, rt, m, y: 0 };
 }
 function strip(renderer, j, rows) { j.rt.scissorTest = true; j.rt.scissor.set(0, j.y, j.size, rows); quad.material = j.m; const prev = renderer.getRenderTarget(); renderer.setRenderTarget(j.rt); renderer.render(scn, cam); renderer.setRenderTarget(prev); j.y += rows; }
-function done(j) { const old = SETS[j.name]; j.rt.scissorTest = false; j.m.dispose(); SETS[j.name] = { size: j.size, scale: j.scale, a: j.rt.textures[0], n: j.rt.textures[1], rt: j.rt }; if (old) { freeSet(old); for (const f of users) f(j.name); } return SETS[j.name]; }
+function done(j) { const old = SETS[j.name]; j.rt.scissorTest = false; SETS[j.name] = { size: j.size, scale: j.scale, a: j.rt.textures[0], n: j.rt.textures[1], rt: j.rt }; if (old) { freeSet(old); for (const f of users) f(j.name); } return SETS[j.name]; }
 export function bakeSurface(renderer, name, size) { if (SETS[name] && SETS[name].size === size) return SETS[name]; const j = begin(renderer, name, size); strip(renderer, j, size); return done(j); }
 /* the sharp versions are drawn a strip per frame, so nothing stutters; returns true when the surface is ready */
-export function bakeStep(renderer, name, size) { if (SETS[name] && SETS[name].size === size) return true; if (!job || job.name !== name || job.size !== size) { if (job) { job.rt.dispose(); job.m.dispose(); } job = begin(renderer, name, size); } strip(renderer, job, size / (size > 1024 ? 16 : 8)); if (job.y >= size) { done(job); job = null; return true; } return false; }
+export function bakeStep(renderer, name, size) { if (SETS[name] && SETS[name].size === size) return true; if (!job || job.name !== name || job.size !== size) { if (job) job.rt.dispose(); job = begin(renderer, name, size); } strip(renderer, job, size / (size > 1024 ? 16 : 8)); if (job.y >= size) { done(job); job = null; return true; } return false; }
 const users = new Set();
 export function putSet(n, set) { const old = SETS[n]; SETS[n] = set; if (old) { freeSet(old); for (const f of users) f(n); } }
 export function dropSet(n) { const s = SETS[n]; if (s && s.rt) { s.rt.dispose(); s.rt = null; s.size = 0; } }

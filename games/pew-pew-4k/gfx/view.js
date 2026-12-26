@@ -2,7 +2,7 @@
    The game still thinks in a flat 1280 x 720 arena; this file reads its state every frame and never changes it. */
 import * as THREE from 'three';
 import { Core } from './core.js';
-import { bakeSurface, bakeStep, SETS, AIR } from './materials.js';
+import { bakeSurface, bakeStep, startSurfaces, SETS, AIR } from './materials.js';
 import { photoInit, photoSize, needPhotos, PHOTO } from './photo.js';
 import { Sky, skyInit } from './sky.js';
 import { Robot, LIGHT, HY } from './robots.js';
@@ -25,7 +25,7 @@ export class World {
     this.ps = new THREE.Scene(); this.pc = new THREE.PerspectiveCamera(24, 1, 0.1, 30); const k = new THREE.DirectionalLight('#fff2df', 3.4); k.position.set(2.4, 4, 3.4); k.castShadow = true; k.shadow.mapSize.set(1024, 1024); Object.assign(k.shadow.camera, { left: -1.2, right: 1.2, top: 1.6, bottom: -1, near: 0.5, far: 12 }); k.shadow.normalBias = 0.015; k.shadow.bias = -0.0005; const r1 = new THREE.DirectionalLight('#4fb0ff', 3.2); r1.position.set(-3, 2.4, -3); const r2 = new THREE.DirectionalLight('#ff6a8a', 1.6); r2.position.set(3.4, 1.2, -2.4); this.ps.add(k, r1, r2);
   }
   async init(progress) {
-    const r = this.core.r; setBase(this.base); photoInit(r, this.base); skyInit(this.base); for (const n of ['grunge', 'concrete', 'steel', 'tread', 'rubber', 'ice', 'wood']) { bakeSurface(r, n, 256); progress(0.05 + 0.5 * Object.keys(SETS).filter(n => !PHOTO[n]).length / 7); await new Promise(q => setTimeout(q, 0)); }
+    const r = this.core.r; setBase(this.base); photoInit(r, this.base); skyInit(this.base); startSurfaces(r, ['grunge', 'concrete', 'steel', 'tread', 'rubber', 'ice', 'wood']); for (const n of ['grunge', 'concrete', 'steel', 'tread', 'rubber', 'ice', 'wood']) { bakeSurface(r, n, 256); progress(0.05 + 0.5 * Object.keys(SETS).filter(n => !PHOTO[n]).length / 7); await new Promise(q => setTimeout(q, 0)); }
     const env = await loadEnv(r, this.base + 'assets/autoshop.png'); progress(0.8); this.hallEnv = env; this.scene.environment = env; this.scene.environmentIntensity = 0.34; this.ps.environment = env; this.ps.environmentIntensity = 0.75; this.shared = { floor: floorMaterial(), floorGeo: new THREE.PlaneGeometry(W, D, 1, 1).rotateX(-PI / 2) };
     this.fx = new Fx3(this.scene, this.core); this.fx.toUv = (x, y, z) => { this.v.set(x, y, z).project(this.cam); return this.v.z < 1 ? { x: this.v.x * 0.5 + 0.5, y: this.v.y * 0.5 + 0.5 } : null; }; this.anims = new Anim3(this.fx, TL); this.bolts = new Bolts(this.scene); this.shieldG = new THREE.SphereGeometry(1, 48, 32); this.beam = P.column(0.09, 1, '#ffffff'); this.beam.visible = false; this.scene.add(this.beam); progress(0.9);
   }
