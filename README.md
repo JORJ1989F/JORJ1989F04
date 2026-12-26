@@ -26,6 +26,7 @@ This repo holds 24 games and apps, about 851 MB in all.
 | Pew!-Pew! | `games/pew-pew/` |  |
 | Pew!-Pew! Remastered | `games/pew-pew-4k/` |  |
 | Plush Valley | `games/plush-valley/` |  |
+| QMS | `games/qms/` |  |
 | Recipe Book | `games/recipe-book/` |  |
 | Site Ready | `games/site-ready/` |  |
 | Street Illegal Rally | `games/street-illegal-rally/` |  |

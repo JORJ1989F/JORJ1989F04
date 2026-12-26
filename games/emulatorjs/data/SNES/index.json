@@ -13,7 +13,19 @@
    "size": 1048576
   },
   {
+   "name": "Multicart Bravo.sfc",
+   "size": 262144
+  },
+  {
    "name": "Pips Pizza Panic.sfc",
+   "size": 524288
+  },
+  {
+   "name": "Pips Solitaire Party A.sfc",
+   "size": 524288
+  },
+  {
+   "name": "Pips Solitaire Party B.sfc",
    "size": 524288
   }
  ]
