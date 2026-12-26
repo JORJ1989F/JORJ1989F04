@@ -18,7 +18,7 @@ export async function bringOver() {
 }
 function take(d) { if (!d || typeof d !== 'object') return false; const ids = TRACKS.map(t => t.id), cars = CARS.map(c => c.id), n = fresh(); n.currency = Math.max(0, Math.floor(+d.currency || 0)); n.unlocked_tracks = [...new Set([ids[0], ...(d.unlocked_tracks || []).filter(x => ids.includes(x))])]; n.owned_cars = [...new Set(['buggy', ...(d.owned_cars || []).filter(x => cars.includes(x))])]; n.selected_car = n.owned_cars.includes(d.selected_car) ? d.selected_car : 'buggy'; for (const id of ids) if (d.records && d.records[id]) n.records[id] = Object.fromEntries(Object.entries(d.records[id]).map(([k, v]) => [k, +v || 0])); n.total_drift = +d.total_drift || 0; n.races_finished = +d.races_finished || 0; if (!n.races_finished && !n.currency) return false; G = n; write(); return true; }
 export const record = id => ({ best_lap: 0, best_time: 0, best_place: 0, best_drift: 0, race_medal: 0, trial_medal: 0, ...(G.records[id] || {}) });
-export const open = id => G.unlocked_tracks.includes(id), owned = id => G.owned_cars.includes(id), carOf = id => CARS.find(c => c.id === id) || CARS[0];
+export const open = id => window.GK_ALL || G.unlocked_tracks.includes(id), owned = id => G.owned_cars.includes(id), carOf = id => CARS.find(c => c.id === id) || CARS[0];
 export function buy(id) { const c = carOf(id); if (owned(id) || G.currency < c.price) return false; G.currency -= c.price; G.owned_cars.push(id); G.selected_car = id; write(); return true; }
 export function choose(id) { if (owned(id)) { G.selected_car = id; write(); } }
 export function reset() { G = fresh(); write(); }

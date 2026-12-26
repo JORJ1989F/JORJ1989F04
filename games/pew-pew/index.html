@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="../shared/pop.js"></script><script src="../shared/hubpad.js" data-app="pew-pew"></script>
+<head><script src="../shared/gamekit.js" data-game="pew-pew" data-move="wasd" data-btn="Fire:Space,Item:KeyE,Dash:ShiftLeft" data-step="80"></script>
+<script src="../shared/pop.js"></script><script src="../shared/hubpad.js" data-app="pew-pew"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Jack Orville Rose Jr">
 <meta name="producer" content="Produced by Jack Orville Rose Jr">
@@ -147,7 +148,7 @@ const Save = {
     let d = defaultSave();
     try { const raw = localStorage.getItem(SAVE_KEY); if (raw) { const o = JSON.parse(raw); if (o && o.v === 1) d = mergeDeep(d, o); } } catch (e) { this.memOnly = true; }
     this.data = d;
-    if (DEBUG) this.unlockAll();
+    if (DEBUG || window.GK_ALL) this.unlockAll();
   },
   save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.data)); } catch (e) { this.memOnly = true; } },
   unlockAll() {

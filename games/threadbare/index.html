@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><script src="../shared/pop.js" data-pop='{"tone":1.18,"vivid":1.3,"bright":1.14}'></script>
+<html lang="en"><head><script src="../shared/gamekit.js" data-game="threadbare" data-move="wasd" data-btn="Jump:Space,Use:KeyE,Dash:ShiftLeft,Toss:KeyF,Hide:KeyS,Mend:KeyH"></script>
+<script src="../shared/pop.js" data-pop='{"tone":1.18,"vivid":1.3,"bright":1.14}'></script>
 <!-- Produced by Jack Orville Rose Jr --><link rel="stylesheet" href="fonts/fonts.css"><script src="../shared/remote.js" data-dir="threadbare" data-paths="music/"></script><!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Jack Orville Rose Jr">
 <meta name="producer" content="Produced by Jack Orville Rose Jr">
@@ -369,11 +370,11 @@ const COUNCIL=["At the top of the Wall Kingdom stands an abandoned dollhouse the
 
 // ---------- save ----------
 const SKEY=['threadbare1','threadbare_s2','threadbare_s3'];
-function blankSave(){return{beaten:Array(30).fill(false),unlockAll:false,threads:0,seenPrologue:false,up:{},best:{},stats:{deaths:0,stomps:0,spools:0,secs:0},rush:{},ts:0};}
+function blankSave(){return{beaten:Array(30).fill(false),unlockAll:!!window.GK_ALL,threads:0,seenPrologue:false,up:{},best:{},stats:{deaths:0,stomps:0,spools:0,secs:0},rush:{},ts:0};}
 function num(v,a,b,d){v=+v;return isFinite(v)?Math.max(a,Math.min(b,Math.round(v))):d;}
 function sanitize(s){if(!s||typeof s!=='object'||!Array.isArray(s.beaten))return null;const o=blankSave();
  for(let i=0;i<30;i++)o.beaten[i]=s.beaten[i]===true;
- o.unlockAll=s.unlockAll===true;o.seenPrologue=s.seenPrologue===true;o.threads=num(s.threads,0,99999,0);
+ o.unlockAll=!!window.GK_ALL||s.unlockAll===true;o.seenPrologue=s.seenPrologue===true;o.threads=num(s.threads,0,99999,0);
  if(s.up&&typeof s.up==='object')for(const u of UPG)o.up[u.id]=num(s.up[u.id],0,u.c.length,0);
  if(s.best&&typeof s.best==='object')for(let i=0;i<30;i++){const v=+s.best[i];if(isFinite(v)&&v>0&&v<1e6)o.best[i]=Math.round(v*10)/10;}
  if(s.rush&&typeof s.rush==='object')for(const k of['0','1','2','all']){const v=+s.rush[k];if(isFinite(v)&&v>0&&v<1e6)o.rush[k]=Math.round(v*10)/10;}

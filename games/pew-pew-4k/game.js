@@ -126,7 +126,7 @@ const Save = {
     let d = defaultSave();
     try { const raw = localStorage.getItem(SAVE_KEY); if (raw) { const o = JSON.parse(raw); if (o && o.v === 1) { d = mergeDeep(d, o); freshSave = false; } } else { const q = JSON.parse(localStorage.getItem(OLD_KEY) || 'null'); if (q && q.v === 1) { const m = mergeDeep(d, q); for (const k of ['stars', 'equip', 'unlocked', 'stats', 'ach', 'tourney', 'scores', 'tutorialDone', 'diff', 'keys']) d[k] = m[k]; } } } catch (e) { this.memOnly = true; }
     this.data = d;
-    if (DEBUG) this.unlockAll();
+    if (DEBUG || window.GK_ALL) this.unlockAll();
   },
   save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.data)); } catch (e) { this.memOnly = true; } },
   unlockAll() {
