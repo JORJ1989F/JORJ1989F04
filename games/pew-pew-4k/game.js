@@ -94,7 +94,7 @@ let freshSave = true;
 function defaultSave() {
   return {
     v: 1,
-    settings: { music: 0.6, sfx: 0.8, quality: 2, silly: false, rumble: true, haptics: true, autoFire: true, holdFire: true,
+    settings: { music: 0.6, sfx: 0.8, quality: 0, silly: false, rumble: true, haptics: true, autoFire: true, holdFire: true,
       textSize: 1, touchSize: 1, touchAlpha: 1, subtitles: true, shapes: true, mute: false,
       allUnlocked: false, shake: 1, laser: true, bloom: true, res: 'auto', crosshair: true, showFps: false, flashes: true },
     keys: JSON.parse(JSON.stringify(DEFAULT_KEYS)),
@@ -3084,7 +3084,7 @@ const Game = {
   fps: 60, debugOn: DEBUG, hs: 0, rdt: 1 / 60, tsc: 1, al: 1, slow: { t: 0, f: 1 }, acc: 0, last: 0, crashed: false, lastSay: -99, adapt: 2, lowStreak: 0, frames: 0, ftAcc: 0, lastQ: -1,
 
   init() {
-    Save.load(); Input.init(); if (freshSave && Input.coarse) { Save.data.settings.quality = 1; W3.scale = 0.75; } BulletPool.init(); Sound.vol = { m: Save.data.settings.music, s: Save.data.settings.sfx };
+    Save.load(); Input.init(); if (freshSave && Input.coarse) { Save.data.settings.quality = 0; W3.scale = 0.75; } BulletPool.init(); Sound.vol = { m: Save.data.settings.music, s: Save.data.settings.sfx };
     this.scenes = { boot: new BootScene(), title: new TitleScene(), modes: new ModesScene(), arenas: new ArenaScene(), levels: new LevelSelectScene(), fighters: new BattlerScene(), paint: new FighterScene(), wardrobe: new WardrobeScene(), profile: new ProfileScene(), settings: new SettingsScene(),
       controls: new ControlsScene(), howto: new HowToScene(), credits: new CreditsScene(), lobby: new LobbyScene(), two: new TwoScene(), custom: new CustomScene(), cutscene: new CutsceneScene(), results: new ResultsScene(), match: new MatchScene() };
     const RC = raceScenes({ Game, Menu, label, glass, keycap, rr, L, Input, Save, Sound, previewChar, BATTLERS, fighterById, Ease, sceneTitle, drawFxStage, backItem, canvas, accentOf, TRACKS, W3: () => W3 }); this.scenes.race = RC.race; this.scenes.racing = RC.racing; this.leaveRace = RC.leaveRace; this.raceView = RC.view; this.scenes.howto.icon = RC.icon; this.scenes.howto.items = RC.items;

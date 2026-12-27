@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<script src="../shared/gamekit.js" data-game="walk-in-the-woods" data-move="wasd" data-btn="Run:ShiftLeft" data-levels="open"></script>
+<script src="../shared/gamekit.js" data-game="walk-in-the-woods" data-move="wasd" data-btn="Run:ShiftLeft" data-levels="open" data-look="cap:0.8" data-webgpu="1"></script>
 <!-- Produced by Jack Orville Rose Jr --><link rel="stylesheet" href="fonts/fonts.css"><meta charset="utf-8"><script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <link rel="modulepreload" href="./living.js">
@@ -61,13 +61,13 @@ select{width:100%;font:15px Inter,system-ui;padding:8px;border-radius:8px;backgr
 .mkc input{width:34px;height:26px;border:none;background:none;padding:0}.mkfx{display:grid;grid-template-columns:1fr 1fr}.mkfx label{margin:3px 0}
 #maker .row{margin:10px 0}#maker button{padding:8px 11px;font-size:13px}#maker button.pri{background:#e9e4d4;color:#141614}#maker button:disabled{opacity:.4}
 @media (max-width:700px){#maker{top:auto;height:55%;width:auto;left:12px}}
-</style><link rel="stylesheet" href="walk.css"><script src="../shared/truelight.js" data-look='{"detail":0.5,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.7,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
+</style><link rel="stylesheet" href="walk.css"><script src="../shared/truelight.js" data-look='{"start":0,"detail":0.5,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.7,"reach":60,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script src="../shared/leave.js"></script></head><body>
 <canvas id="c"></canvas>
 <div class="hud" id="top"><select id="pickb" title="Choose a style" aria-label="Choose a style"></select><div id="sname"></div><div id="biome"></div></div>
 <div class="hud" id="toast"></div>
 <button id="act" title="Open or close the door (E)"></button>
-<div id="btns"><button id="mapb" title="Switch map (N)">Forest ▸ City</button><button id="bS" title="Walking speed (+ and − keys)">Speed ×1</button><button id="bX" title="Horror mode (X)">Horror</button><button id="bT" title="Guided tour of the house (U)" style="display:none">Tour</button><button id="bO" title="Orbit view of the house (O)" style="display:none">Orbit</button><button id="b3" title="3D view: three.js with WebGPU (3)" aria-pressed="false">3D</button><button id="bM" title="Style Maker (C)">✎ Make</button><button id="bB" title="Previous style (B)">◀</button><button id="bV" title="Next style (V)">V · Style</button><button id="bP" title="Pause menu (P)">❚❚</button><button id="bH" title="Help (H)">?</button></div>
+<div id="btns"><button id="mapb" title="Switch map (N)">Forest ▸ City</button><button id="bS" title="Walking speed (+ and − keys)">Speed ×1</button><button id="bX" title="Horror mode (X)">Horror</button><button id="bT" title="Guided tour of the house (U)" style="display:none">Tour</button><button id="bO" title="Orbit view of the house (O)" style="display:none">Orbit</button><button id="b3" title="3D view (3)" aria-pressed="false">3D</button><button id="bM" title="Style Maker (C)">✎ Make</button><button id="bB" title="Previous style (B)">◀</button><button id="bV" title="Next style (V)">V · Style</button><button id="bP" title="Pause menu (P)">❚❚</button><button id="bH" title="Help (H)">?</button></div>
 <div class="hud" id="fps" style="top:60px"></div>
 <div class="hud" id="info" style="display:none;top:8px;left:12px;right:12px;font:12px/1.35 monospace;color:#fff;background:rgba(0,0,0,.62);padding:4px 8px;border-radius:6px;z-index:31;pointer-events:none"></div>
 <div class="hud" id="hint">V next style · B back · H help</div>
@@ -12402,7 +12402,7 @@ function boot() {
   for (const [id, fn] of [['bV', () => chooseStyle(SI + 1)], ['bB', () => chooseStyle(SI - 1)], ['bH', () => $('help').classList.toggle('show')], ['mute', () => setMute(!muted)], ['qual', () => setQuality(QMUL === 1 ? 0.75 : QMUL === 0.75 ? 0.5 : 1)], ['close', () => $('help').classList.remove('show')], ['mapb', () => setMap(NEXTMAP[MAP])], ['bM', () => openMaker()], ['mkopen', () => { $('help').classList.remove('show'); openMaker(); }]]) $(id).addEventListener('click', e => { e.stopPropagation(); fn(); });
   let k0 = 0; try { const s = localStorage.getItem('woods-style'); if (localStorage.getItem('woods-default') === 'living1' && s && STYLES[s] && KEYS.includes(s)) k0 = KEYS.indexOf(s); localStorage.setItem('woods-default', 'living1'); } catch (e) { k0 = 0; }   // everyone starts once on Living light, morning; after that the last style picked is remembered
   if (QS.style && STYLES[QS.style]) k0 = KEYS.indexOf(QS.style);
-  if (/Mobi|Android/i.test(navigator.userAgent)) { QMUL = 0.75; VIEW = 42; $('qual').textContent = $('pqual').textContent = 'Medium'; }
+  { QMUL = 0.5; VIEW = /Mobi|Android/i.test(navigator.userAgent) ? 34 : 38; $('qual').textContent = $('pqual').textContent = 'Low'; } // starts light; G or the pause menu raises it
   let m0 = 'forest'; try { m0 = localStorage.getItem('woods-map') || 'forest'; } catch (e) {} if (QS.map) m0 = QS.map;
   chooseStyle(k0); setMap(NEXTMAP[m0] ? m0 : 'forest'); toastT = 0; $('toast').style.opacity = 0;
   let on3 = QS['3d'] === '1'; try { if (localStorage.getItem('woods-3d') === '1') on3 = QS['3d'] !== '0'; } catch (e) { } if (on3) set3D(true);   // the 3D view stays on if it was on last time

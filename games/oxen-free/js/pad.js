@@ -8,7 +8,7 @@ const kn=a=>PAD.on?GLY[a][PAD.ps?1:0]:KEYN[a][TOUCH?1:0];
 function padMode(v){if(PAD.on===v)return;PAD.on=v;document.body.classList.toggle('pad',v);$('pK').textContent=kn('use');if(v){for(const e of document.querySelectorAll('[data-pad]'))e.textContent=GLY[e.dataset.pad][PAD.ps?1:0];if(G.mode==='play')unlock2()}}
 // letting go of the mouse must not count as pausing
 function unlock2(){if(!document.pointerLockElement)return;G.freeze=true;unlock();setTimeout(()=>{if(G.mode==='play')G.freeze=false},400)}
-function rumble(strong,weak,ms){const v=PAD.gp?.vibrationActuator;if(!PAD.on||!v||!SAVE.set.rum||SAVE.set.calm)return;try{v.playEffect?.('dual-rumble',{startDelay:0,duration:ms,strongMagnitude:clamp(strong),weakMagnitude:clamp(weak)})?.catch?.(()=>{})}catch(e){}}
+function rumble(strong,weak,ms){window.Rumble&&Rumble.phone(strong,ms);const v=PAD.gp?.vibrationActuator;if(!PAD.on||!v||!SAVE.set.rum||SAVE.set.calm)return;try{v.playEffect?.('dual-rumble',{startDelay:0,duration:ms,strongMagnitude:clamp(strong),weakMagnitude:clamp(weak)})?.catch?.(()=>{})}catch(e){}}
 const stick=(x,y,dz,pw)=>{const l=Math.hypot(x,y);if(l<dz)return[0,0];const k=Math.pow(clamp((l-dz)/(.97-dz)),pw)/l;return[x*k,y*k]};
 const layer=()=>[...document.querySelectorAll('.lay.on')].filter(e=>e.id!=='boot'&&e.id!=='card').pop();
 const items=l=>[...l.querySelectorAll('button,summary,input,select')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length&&!(e.type==='radio'&&false));

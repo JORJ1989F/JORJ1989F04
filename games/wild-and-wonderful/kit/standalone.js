@@ -4,7 +4,7 @@
   'use strict';
   // integrated Intel graphics (HD, UHD, older Iris): the first time, start on the lightest settings, with fewer roadside extras
   const gpuName = (() => { try { const g = document.createElement('canvas').getContext('webgl2'), d = g && g.getExtension('WEBGL_debug_renderer_info'); return d ? String(g.getParameter(d.UNMASKED_RENDERER_WEBGL)) : ''; } catch (e) { return ''; } })();
-  const weak = /Intel/i.test(gpuName) && !/Arc|Iris\(R\) Xe|Iris Xe/i.test(gpuName) || /Mali|Adreno [1-5]|PowerVR/i.test(gpuName);
+  const weak = true || /Intel/i.test(gpuName) && !/Arc|Iris\(R\) Xe|Iris Xe/i.test(gpuName) || /Mali|Adreno [1-5]|PowerVR/i.test(gpuName);
   G.ATR_WEAK = weak;
   try { const key = { s: 'atr.street', o: 'atr.offcourse', w: G.ATR_WILD ? 'atr.wild' : 'atr.turfwar' }[G.ATR_ENGINE];
     if (weak && key && !localStorage.getItem(key + '.weakSet')) { localStorage.setItem(key + '.weakSet', '1'); const sv = JSON.parse(localStorage.getItem(key) || '{}') || {}; sv.settings = sv.settings || {}; if (G.ATR_ENGINE === 's' && !sv.v) sv.v = 1;

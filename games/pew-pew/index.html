@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="../shared/gamekit.js" data-game="pew-pew" data-move="wasd" data-btn="Fire:Space,Item:KeyE,Dash:ShiftLeft" data-step="80"></script>
+<head><script src="../shared/gamekit.js" data-game="pew-pew" data-move="wasd" data-btn="Fire:Space,Item:KeyE,Dash:ShiftLeft" data-step="80" data-look="cap:1.1"></script>
+<script src="../shared/rumble.js"></script>
 <script src="../shared/pop.js"></script><script src="../shared/hubpad.js" data-app="pew-pew"></script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Jack Orville Rose Jr">
@@ -116,7 +117,7 @@ const DEFAULT_KEYS = { up: ['KeyW'], down: ['KeyS'], left: ['KeyA'], right: ['Ke
 function defaultSave() {
   return {
     v: 1,
-    settings: { music: 0.6, sfx: 0.8, quality: 2, silly: false, rumble: true, haptics: true, autoFire: true, holdFire: true,
+    settings: { music: 0.6, sfx: 0.8, quality: 0, silly: false, rumble: true, haptics: true, autoFire: true, holdFire: true,
       textSize: 1, touchSize: 1, touchAlpha: 1, subtitles: true, shapes: true, mute: false,
       allUnlocked: false, shake: 1, laser: true, bloom: true, crosshair: true, showFps: false, flashes: true },
     keys: JSON.parse(JSON.stringify(DEFAULT_KEYS)),

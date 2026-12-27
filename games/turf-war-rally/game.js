@@ -5918,7 +5918,7 @@ class MenuNav {
 //  Game: renderer, save data, stage sessions, main loop
 // ============================================================================
 const SAVE_KEY = window.ATR_WILD ? 'atr.wild' : 'atr.turfwar';
-const DEFAULT_SETTINGS = { trans: 'auto', quality: 'medium', units: 'kmh', voice: true, assist: 0.6, camera: 0, touch: 'slide', touchShow: 'auto', minimap: true, shake: true, rumble: true, startHelp: true, stick: 1.4, volume: 0.8,
+const DEFAULT_SETTINGS = { trans: 'auto', quality: 'low', units: 'kmh', voice: true, assist: 0.6, camera: 0, touch: 'slide', touchShow: 'auto', minimap: true, shake: true, rumble: true, startHelp: true, stick: 1.4, volume: 0.8,
   vol_engine: 0.6, vol_road: 0.8, vol_ambient: 0.8, vol_effects: 0.8, vol_menu: 0.6, voiceVol: 1, scale: 1, shadows: true, glow: 'auto', brightness: 1, fovAdd: 0, fpsCap: 0, showFps: false };
 const PEN_RESET = 5;
 
@@ -5938,7 +5938,7 @@ class Game {
     this.save.settings = this.settings;
     this.profile = this.save;
     const isTouch = matchMedia('(pointer: coarse)').matches;
-    if (!this.save.settings._init) { this.settings.quality = isTouch ? 'low' : 'medium'; this.settings._init = 1; }
+    if (!this.save.settings._init) { this.settings.quality = 'low'; this.settings._init = 1; }
     this.isTouch = isTouch;
     this.canvas = $('#gl');
     this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'high-performance' });
@@ -6694,7 +6694,7 @@ UI.prototype.act_guse = function () {
 };
 
 
-Game.prototype.rumble = function (strong, weak, ms) {
+Game.prototype.rumble = function (strong, weak, ms) {window.Rumble&&Rumble.phone(strong,ms || 120);
   if (!this.settings.rumble) return;
   try {
     const pads = navigator.getGamepads ? navigator.getGamepads() : [];

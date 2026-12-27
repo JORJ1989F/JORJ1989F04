@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><script src="../shared/gamekit.js" data-game="oxen-free" data-move="wasd" data-btn="Use:KeyE,Run:ShiftLeft,Crouch:KeyC,Light:KeyF" data-levels="story"></script>
+<html lang="en"><head><meta charset="utf-8"><script src="../shared/gamekit.js" data-game="oxen-free" data-move="wasd" data-btn="Use:KeyE,Run:ShiftLeft,Crouch:KeyC,Light:KeyF" data-levels="story" data-look="cap:0.8"></script>
+<script src="../shared/rumble.js"></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <link rel="preload" as="font" type="font/woff2" href="./fonts/courier-prime-latin-400-normal.woff2" crossorigin>
@@ -97,7 +98,7 @@ details{max-width:600px}summary{cursor:pointer;min-height:36px;font:23px/1.5 var
 <div class="lay" id="book" role="dialog" aria-label="Book of strange things"><div class="bk"><header><h2>strange things</h2><p id="bookN"></p></header><div id="bookL"></div><div id="bookP"></div><button class="big" id="bookX">Close the book</button></div></div>
 <div class="lay" id="end"><div id="endB"></div><h2 id="endT"></h2><div id="endF"><p id="endS"></p><button class="big" id="eM">Back to the menu</button></div></div>
 
-<script src="../shared/truelight.js" data-look='{"detail":0.5,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.8,"reach":30,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.1,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
+<script src="../shared/truelight.js" data-look='{"start":0,"detail":0.5,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.8,"reach":30,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.1,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script src="vendor/three.min.js"></script>
 <script>if(!window.THREE){document.getElementById("bootL").textContent="The 3D library did not load. Check your connection.";document.getElementById("bootB").hidden=false;document.getElementById("bR").onclick=document.getElementById("bS").onclick=function(){location.reload()}}</script>
 <script src="js/core.js?v=2.0"></script><script src="js/audio.js?v=2.0"></script><script src="js/seeker.js?v=2.0"></script><script src="js/world.js?v=2.0"></script><script src="js/story.js?v=2.0"></script><script src="js/maps.js?v=2.0"></script><script src="js/pad.js?v=2.0"></script><script src="js/fear.js?v=2.0"></script><script src="js/post.js?v=2.0"></script><script src="js/paint.js?v=2.0"></script><script src="js/soft.js?v=2.0"></script><script src="js/eggs.js?v=2.0"></script><script src="js/game.js?v=2.0.1"></script>

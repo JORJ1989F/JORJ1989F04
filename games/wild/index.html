@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="wild" data-levels="story"></script>
+<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="wild" data-levels="story" data-look="cap:0.8"></script>
+<script src="../shared/rumble.js"></script>
 <script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <link rel="preload" as="image" href="../shared/surf/detail.jpg" crossorigin fetchpriority="low">
@@ -382,7 +383,7 @@ body.bg9 #book:not(.body) #leaf{width:100%;height:100%}body.bg9 #book{padding:0}
 <section id="surv" class="hide" aria-label="Survival setup"></section>
 <div id="vcur" class="hide"></div>
 
-<script src="../shared/truelight.js" data-look='{"detail":0.3,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.8,"reach":70,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
+<script src="../shared/truelight.js" data-look='{"start":0,"detail":0.3,"scale":0.5,"bump":0.5,"gloss":0.6,"ao":0.9,"radius":0.8,"reach":70,"bounce":0.4,"bloom":0.08,"clarity":0.22,"film":0.15,"calm":0.08,"sharp":0.2,"vig":0,"grain":0,"warm":0}'></script>
 <script type="module">
 // ───────────────────────── Start: the menu works at once, the world loads behind it ─────────────────────────
 const $ = s => document.querySelector(s);
@@ -479,7 +480,7 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.autoClear = false; renderer.info.autoReset = false; renderer.debug.checkShaderErrors = false; // reading shader logs stalls the card, and fails outright if it has just dropped out
 { // first guess from the graphics chip, then the frame rate decides
   let n = ''; try { const gl = renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); n = x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; } catch { }
-  autoLv = S.lv >= 0 ? S.lv : isTouch || /swiftshader|llvmpipe|basic render/i.test(n) ? 0 : /nvidia|geforce|rtx|radeon rx|radeon pro|apple m\d|arc\(?/i.test(n) ? 3 : 1; autoLv = Math.min(autoLv, 2); // load light; the frame rate decides whether there is room for the top level
+  autoLv = S.lv >= 0 ? S.lv : isTouch || /swiftshader|llvmpipe|basic render/i.test(n) ? 0 : /nvidia|geforce|rtx|radeon rx|radeon pro|apple m\d|arc\(?/i.test(n) ? 3 : 1; autoLv = S.lv >= 0 ? Math.min(autoLv, 2) : 0; // load light; the frame rate decides whether there is room for the top level
 }
 // The graphics card can drop a page (sleep, driver reset, too little memory). Notice it, ask for less, and rebuild what lived on the card.
 const gpu = { lost: false, gen: 0, n: 0, fix: [], wait: () => new Promise(r => { if (!gpu.lost && !renderer.getContext().isContextLost()) return r(true); gpu.lost = true; const t0 = performance.now(), q = () => !gpu.lost ? r(true) : performance.now() - t0 > 9000 ? (gpu.fail(), r(false)) : setTimeout(q, 120); q(); }), fail() { const l = $('#gpuerr'); l.classList.remove('hide'); }, note: t => { const e = $('#gpunote'); e.textContent = t; e.classList.toggle('hide', !t); } };

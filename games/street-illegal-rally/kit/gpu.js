@@ -75,7 +75,7 @@
 
   class Layer {
     static async make(canvas, opt) {
-      if (!navigator.gpu) return null; const ad = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }).catch(() => null); if (!ad || (ad.info && ad.info.isFallbackAdapter || ad.isFallbackAdapter) && !opt.force) return null; const dev = await ad.requestDevice().catch(() => null); if (!dev) return null; const L = new Layer(); L.name = [ad.info && ad.info.vendor, ad.info && ad.info.architecture].filter(Boolean).join(' ');
+      if (!navigator.gpu || !(opt && opt.force) && !(window.GameKit && GameKit.settings.webgpu)) return null; /* off unless it is switched on in Graphics */ const ad = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }).catch(() => null); if (!ad || (ad.info && ad.info.isFallbackAdapter || ad.isFallbackAdapter) && !opt.force) return null; const dev = await ad.requestDevice().catch(() => null); if (!dev) return null; const L = new Layer(); L.name = [ad.info && ad.info.vendor, ad.info && ad.info.architecture].filter(Boolean).join(' ');
       try { dev.pushErrorScope('validation'); L.setup(canvas, dev); const e = await dev.popErrorScope(); if (e) throw new Error(e.message); } catch (e) { console.warn('WebGPU layer off: ' + e.message); if (L.c) L.c.remove(); dev.destroy(); return null; }
       dev.lost.then((i) => { L.dead = true; L.c.remove(); if (i.reason !== 'destroyed') console.warn('WebGPU layer stopped: ' + i.message); }); dev.onuncapturederror = (e) => { console.error('WebGPU: ' + e.error.message); L.stop(); }; return L;
     }
