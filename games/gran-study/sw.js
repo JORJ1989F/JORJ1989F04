@@ -1,5 +1,5 @@
 /* Gran's Study Time service worker — bump VERSION on every release. */
-const VERSION="1.1.0";
+const VERSION="1.1.0-kit2";
 const CACHE="gst-"+VERSION;
 const CORE=["./","index.html","styles.css","hub.js","launch.js","quack.js","version.js","manifest.webmanifest","favicon.ico","about.html","help.html","privacy.html","pages.css",
 "icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","icons/apple-touch-icon.png","icons/favicon-32.png",
