@@ -7603,7 +7603,7 @@ UI.prototype.showMenu = function () {
   this.menu.classList.add('show'); g.kmenu.paint(this.menu); for (const b of this.menu.querySelectorAll('[data-rk]')) b.addEventListener('click', () => { this.click(); g.kmenu.home(b.dataset.rk, () => this.showMenu()); });
 };
 UI.prototype.act_leave = function () { if (IN_LIBRARY) parent.postMessage({ type: 'library:exit' }, location.origin); else location.href = '../../index.html'; };
-{ let shown = null; if (IN_LIBRARY) setInterval(() => { const g = window.WRC, pin = !!document.getElementById('atrPinMsg'), show = pin || !g; if (show !== shown) { shown = show; parent.postMessage({ type: 'library:back', show }, location.origin); } }, 400); }
+{ let shown = null; if (IN_LIBRARY) setInterval(() => { const g = window.WRC, show = !g; if (show !== shown) { shown = show; parent.postMessage({ type: 'library:back', show }, location.origin); } }, 400); }
 // the live road sits beside the card, so its picture is moved over to the part you can see
 const rigUp0 = CameraRig.prototype.update; CameraRig.prototype.update = function (dt, car, M, st, view) {
   const g = window.WRC, w = innerWidth, h = innerHeight; if (g && g.shot) return g.shotCamera(dt, car, st); rigUp0.call(this, dt, car, M, st, view); if (!g || view) return; const on = g.session && g.session.mode === 'attract' && !g.session.fly && !g.showroom && $('#menu').classList.contains('show');
