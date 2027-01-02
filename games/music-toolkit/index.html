@@ -161,7 +161,7 @@ nav .nh span{font-size:14px}
 @media(max-width:760px){
  #navTog{display:inline-block}
  nav{display:none!important}
- body.navOpen nav{display:block!important;position:fixed;top:0;left:0;bottom:0;width:min(300px,86vw);max-height:none;z-index:90;overflow-y:auto;border-right:1px solid var(--line);box-shadow:0 0 40px rgba(0,0,0,.8)}
+ body.navOpen nav{display:block!important;position:fixed;top:0;left:0;bottom:0;height:100%;height:100dvh;align-self:stretch;box-sizing:border-box;overscroll-behavior:contain;width:min(300px,86vw);max-height:none;z-index:90;overflow-y:auto;border-right:1px solid var(--line);box-shadow:0 0 40px rgba(0,0,0,.8)}
  body.navOpen nav button{width:100%;white-space:normal;border-bottom:0;border-left:3px solid transparent}
  body.navOpen nav button.active{border-left-color:var(--accent)}
  .gctl .chk,.hvol,.hide-m,header .spacer{display:none}
